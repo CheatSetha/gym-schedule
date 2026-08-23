@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Card — 4-Day Body-Part Split</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floor:#15181B;
+  --platform:#1E2328;
+  --platform-hi:#262C32;
+  --chalk:#EFEDE7;
+  --steel:#8B96A2;
+  --knurl:#333A41;
+  --plate-blue:#3A6FB0;
+  --plate-yellow:#E0B23F;
+  --plate-green:#4B9463;
+  --plate-red:#C4453C;
+  --plate-white:#D9D6CE;
+  --display:"Archivo Black","Archivo",Helvetica,Arial,sans-serif;
+  --body:"Archivo",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --gut:clamp(16px,4vw,28px);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--floor);
+  color:var(--chalk);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.55;
+  padding:0 var(--gut) 72px;
+}
+.wrap{max-width:760px;margin:0 auto}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--steel);
+  margin:0 0 10px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{padding:44px 0 26px;border-bottom:2px solid var(--knurl)}
+.masthead h1{
+  font-family:var(--display);
+  font-size:clamp(36px,10vw,64px);
+  line-height:.94;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  margin:0 0 16px;
+}
+.masthead h1 em{font-style:normal;color:var(--plate-yellow)}
+.spec{
+  display:flex;flex-wrap:wrap;gap:6px 22px;
+  font-family:var(--mono);font-size:12px;color:var(--steel);
+  margin:0;padding:0;list-style:none;
+}
+.spec b{color:var(--chalk);font-weight:500}
+
+/* ---------- week strip ---------- */
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:22px 0 0}
+.week-cell{
+  border-top:4px solid var(--accent,var(--knurl));
+  padding:10px 8px 12px;
+  font-family:var(--mono);font-size:11px;color:var(--steel);
+  letter-spacing:.05em;line-height:1.45;
+}
+.week-cell .wd{display:block;color:var(--chalk);font-size:14px;font-weight:600;margin-bottom:2px}
+.week-note{font-family:var(--mono);font-size:11.5px;color:var(--steel);margin:12px 0 0;line-height:1.65}
+.week-note b{color:var(--chalk);font-weight:500}
+
+/* ---------- generic section ---------- */
+.section{padding:44px 0 0}
+.section-head{
+  font-family:var(--display);
+  font-size:clamp(20px,5vw,26px);
+  text-transform:uppercase;letter-spacing:-.01em;
+  margin:0 0 18px;
+}
+
+/* ---------- warm-up ---------- */
+.warm{
+  background:var(--platform);
+  border-left:4px solid var(--plate-green);
+  padding:20px 20px 22px;
+}
+.warm ol{margin:0;padding-left:20px}
+.warm li{margin-bottom:9px}
+.warm li:last-child{margin-bottom:0}
+.warm .t{font-family:var(--mono);font-size:12px;color:var(--plate-green);letter-spacing:.06em}
+
+/* ---------- day tabs ---------- */
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:0 0 2px;-webkit-overflow-scrolling:touch}
+.tab{
+  flex:1 0 auto;min-width:104px;
+  background:none;border:0;border-bottom:3px solid var(--knurl);
+  color:var(--steel);
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  padding:12px 10px;cursor:pointer;text-align:left;
+  transition:color .15s ease,border-color .15s ease;
+}
+.tab .tnum{display:block;font-size:10px;opacity:.65;margin-bottom:3px}
+.tab:hover{color:var(--chalk)}
+.tab[aria-selected="true"]{color:var(--chalk);border-bottom-color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--plate-yellow);outline-offset:-2px}
+
+/* ---------- day panel ---------- */
+.panel{display:none;animation:rise .25s ease}
+.panel.is-open{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.panel-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0 16px;flex-wrap:wrap}
+.panel-top h3{font-family:var(--display);font-size:clamp(21px,5.6vw,30px);text-transform:uppercase;margin:0;letter-spacing:-.01em}
+.counter{font-family:var(--mono);font-size:12px;color:var(--steel)}
+.counter b{color:var(--plate-green);font-weight:600}
+.reset{
+  background:none;border:1px solid var(--knurl);color:var(--steel);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  padding:4px 9px;margin-left:10px;cursor:pointer;
+}
+.reset:hover{color:var(--chalk);border-color:var(--steel)}
+
+/* ---------- exercise rows ---------- */
+.lift{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:4px 18px;
+  background:var(--platform);
+  border-left:3px solid var(--knurl);
+  padding:15px 16px;
+  margin-bottom:5px;
+}
+.lift.key{border-left-color:var(--accent)}
+.lift-name{font-weight:700;font-size:16.5px;line-height:1.3;grid-column:1}
+.lift-load{
+  font-family:var(--mono);font-size:14px;font-weight:600;
+  white-space:nowrap;grid-column:2;grid-row:1;align-self:start;
+}
+.lift-alt{
+  grid-column:1/-1;
+  font-family:var(--mono);font-size:11.5px;color:var(--steel);line-height:1.55;
+}
+.lift-alt span{color:var(--accent)}
+.dots{grid-column:1/-1;display:flex;gap:6px;margin-top:9px;align-items:center}
+.dot{
+  width:26px;height:26px;border-radius:50%;
+  background:none;border:1.5px solid var(--knurl);
+  color:var(--steel);font-family:var(--mono);font-size:11px;
+  cursor:pointer;padding:0;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.dot:hover{border-color:var(--steel)}
+.dot[aria-pressed="true"]{background:var(--plate-green);border-color:var(--plate-green);color:var(--floor);font-weight:600}
+.dot:focus-visible{outline:2px solid var(--plate-yellow);outline-offset:2px}
+.rest{font-family:var(--mono);font-size:11px;color:var(--steel);margin-left:6px;letter-spacing:.04em}
+
+/* ---------- progression ladder ---------- */
+.ladder-block{background:var(--platform);padding:24px 20px 26px}
+.ladder{margin:0 0 4px}
+.rung{
+  display:flex;align-items:center;gap:14px;
+  border-bottom:1px solid var(--knurl);
+  padding:11px 0;
+}
+.rung:first-child{border-top:1px solid var(--knurl)}
+.rung-n{
+  font-family:var(--mono);font-size:13px;font-weight:600;
+  width:62px;flex:none;color:var(--plate-yellow);
+}
+.rung-bar{flex:1;height:8px;background:var(--knurl);position:relative;overflow:hidden}
+.rung-bar i{position:absolute;inset:0 auto 0 0;background:var(--plate-green);display:block}
+.rung-txt{font-family:var(--mono);font-size:11.5px;color:var(--steel);width:118px;flex:none;text-align:right}
+.loop{
+  display:flex;align-items:center;gap:12px;
+  margin-top:16px;padding:14px 16px;
+  background:var(--platform-hi);
+  border-left:3px solid var(--plate-red);
+}
+.loop-arrow{font-family:var(--mono);font-size:20px;color:var(--plate-red);line-height:1}
+.loop p{margin:0;font-size:14.5px}
+.loop b{font-family:var(--mono);font-weight:600}
+.rules{margin:20px 0 0;padding-left:20px}
+.rules li{margin-bottom:9px}
+.rules li:last-child{margin-bottom:0}
+.rules code{font-family:var(--mono);font-size:13px;color:var(--plate-yellow);background:var(--platform-hi);padding:1px 5px}
+
+/* ---------- plain cards ---------- */
+.cards{display:grid;gap:5px}
+.card{background:var(--platform);padding:18px 20px}
+.card h4{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--steel);margin:0 0 9px;font-weight:500;
+}
+.card p{margin:0 0 8px}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:0;padding-left:19px}
+.card li{margin-bottom:6px}
+.card li:last-child{margin-bottom:0}
+
+.flag{border-left:3px solid var(--plate-red)}
+.flag h4{color:var(--plate-red)}
+
+footer{
+  margin-top:48px;padding-top:20px;border-top:1px solid var(--knurl);
+  font-family:var(--mono);font-size:11px;color:var(--steel);line-height:1.7;
+}
+
+@media (max-width:520px){
+  .rung-txt{display:none}
+  .spec{gap:4px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Beginner block &middot; weeks 1&ndash;10</p>
+  <h1>Body-part<br>split <em>&times;4</em></h1>
+  <ul class="spec">
+    <li><b>4</b> days/week</li>
+    <li><b>60&ndash;80</b> min</li>
+    <li><b>Full gym</b></li>
+    <li>Goal: <b>size &amp; strength</b></li>
+  </ul>
+
+  <div class="week">
+    <div class="week-cell" style="--accent:var(--plate-red)"><span class="wd">Sat</span>Chest<br>+ Triceps</div>
+    <div class="week-cell" style="--accent:var(--plate-blue)"><span class="wd">Sun</span>Back<br>+ Biceps</div>
+    <div class="week-cell" style="--accent:var(--plate-yellow)"><span class="wd">Tue</span>Shoulders<br>Arms + Abs</div>
+    <div class="week-cell" style="--accent:var(--plate-white)"><span class="wd">Thu</span>Legs</div>
+  </div>
+  <p class="week-note">Order matters: chest/triceps then back/biceps is fine back to back &mdash; nothing overlaps. Shoulders and arms land <b>three days</b> after your triceps work so they're fresh. Any 4 days work as long as you keep that sequence.</p>
+</header>
+
+<!-- WARM-UP -->
+<section class="section">
+  <h2 class="section-head">Warm-up &middot; every session</h2>
+  <div class="warm">
+    <ol>
+      <li><span class="t">5 MIN &mdash;</span> Bike or incline treadmill walk. Easy pace. You want warm and lightly breathing, not tired.</li>
+      <li><span class="t">4 MIN &mdash;</span> Leg swings front &amp; side &times;10 each &middot; bodyweight squats &times;15 &middot; hip hinges &times;10 &middot; arm circles &times;15 &middot; band pull-aparts &times;15.</li>
+      <li><span class="t">1 MIN &mdash;</span> Two ramp-up sets on the day's first lift: empty bar, then roughly half your working weight.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="section">
+  <h2 class="section-head">The sessions</h2>
+
+  <div class="tabs" role="tablist" aria-label="Training days">
+    <button class="tab" role="tab" style="--accent:var(--plate-red)"    aria-selected="true"  aria-controls="d1" id="t1"><span class="tnum">Day 01 &middot; Sat</span>Chest / Tri</button>
+    <button class="tab" role="tab" style="--accent:var(--plate-blue)"   aria-selected="false" aria-controls="d2" id="t2"><span class="tnum">Day 02 &middot; Sun</span>Back / Bi</button>
+    <button class="tab" role="tab" style="--accent:var(--plate-yellow)" aria-selected="false" aria-controls="d3" id="t3"><span class="tnum">Day 03 &middot; Tue</span>Delts / Arms</button>
+    <button class="tab" role="tab" style="--accent:var(--plate-white)"  aria-selected="false" aria-controls="d4" id="t4"><span class="tnum">Day 04 &middot; Thu</span>Legs</button>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="panel is-open" id="d1" role="tabpanel" aria-labelledby="t1" style="--accent:var(--plate-red)">
+    <div class="panel-top">
+      <h3>Chest &amp; Triceps</h3>
+      <span class="counter"><b class="c-done">0</b> / <span class="c-all">0</span> sets logged<button class="reset">Reset</button></span>
+    </div>
+
+    <div class="lift key">
+      <span class="lift-name">Dumbbell bench press</span>
+      <span class="lift-load">3 &times; 8&ndash;10</span>
+      <span class="lift-alt">Machine alt: <span>chest press</span>. Elbows about 45&deg; from the body, not flared straight out. Move to the barbell once this feels controlled.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift key">
+      <span class="lift-name">Incline dumbbell press</span>
+      <span class="lift-load">3 &times; 8&ndash;10</span>
+      <span class="lift-alt">Bench at 30&deg;, not 45&deg;. Any higher and it turns into a shoulder press.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Cable fly</span>
+      <span class="lift-load">3 &times; 12&ndash;15</span>
+      <span class="lift-alt">Machine alt: <span>pec deck</span>. Slight elbow bend held constant &mdash; hug the arms together, don't press.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift key">
+      <span class="lift-name">Close-grip bench press</span>
+      <span class="lift-load">3 &times; 8&ndash;10</span>
+      <span class="lift-alt">Alt: <span>assisted dip</span>. Hands shoulder-width, elbows tucked. This is your heavy triceps builder.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Overhead cable triceps extension</span>
+      <span class="lift-load">3 &times; 10&ndash;12</span>
+      <span class="lift-alt">Rope behind the head. Full stretch at the bottom &mdash; that stretch is where the growth is.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Rope pushdown</span>
+      <span class="lift-load">2 &times; 12&ndash;15</span>
+      <span class="lift-alt">Elbows pinned to your sides the whole set. Finisher &mdash; keep it light and clean.</span>
+      <div class="dots" data-sets="2"></div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="panel" id="d2" role="tabpanel" aria-labelledby="t2" style="--accent:var(--plate-blue)">
+    <div class="panel-top">
+      <h3>Back &amp; Biceps</h3>
+      <span class="counter"><b class="c-done">0</b> / <span class="c-all">0</span> sets logged<button class="reset">Reset</button></span>
+    </div>
+
+    <div class="lift key">
+      <span class="lift-name">Lat pulldown</span>
+      <span class="lift-load">3 &times; 8&ndash;10</span>
+      <span class="lift-alt">Alt: <span>assisted pull-up</span> &mdash; reduce the assistance week by week, that's the progression. Pull with your elbows, not your hands.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift key">
+      <span class="lift-name">Chest-supported dumbbell row</span>
+      <span class="lift-load">3 &times; 8&ndash;10</span>
+      <span class="lift-alt">Machine alt: <span>seated row machine</span>. The bench does the stabilising so you can just pull hard.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Seated cable row</span>
+      <span class="lift-load">3 &times; 10&ndash;12</span>
+      <span class="lift-alt">Chest tall, pull to the belly button, squeeze the shoulder blades for a beat at the back.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Straight-arm pulldown</span>
+      <span class="lift-load">2 &times; 12&ndash;15</span>
+      <span class="lift-alt">Arms locked, sweep the bar to your thighs. Teaches you to actually feel the lats.</span>
+      <div class="dots" data-sets="2"></div>
+    </div>
+
+    <div class="lift key">
+      <span class="lift-name">Dumbbell curl</span>
+      <span class="lift-load">3 &times; 10&ndash;12</span>
+      <span class="lift-alt">Alt: <span>EZ-bar curl</span>. No body swing &mdash; if you're rocking, the weight is too heavy.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Hammer curl</span>
+      <span class="lift-load">2 &times; 12</span>
+      <span class="lift-alt">Neutral grip. Hits the brachialis, which is what makes the arm look thicker from the side.</span>
+      <div class="dots" data-sets="2"></div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="panel" id="d3" role="tabpanel" aria-labelledby="t3" style="--accent:var(--plate-yellow)">
+    <div class="panel-top">
+      <h3>Shoulders, Arms &amp; Abs</h3>
+      <span class="counter"><b class="c-done">0</b> / <span class="c-all">0</span> sets logged<button class="reset">Reset</button></span>
+    </div>
+
+    <div class="lift key">
+      <span class="lift-name">Seated dumbbell shoulder press</span>
+      <span class="lift-load">3 &times; 8&ndash;10</span>
+      <span class="lift-alt">Machine alt: <span>shoulder press machine</span>. Ribs down &mdash; don't arch your lower back to get the weight up.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift key">
+      <span class="lift-name">Dumbbell lateral raise</span>
+      <span class="lift-load">3 &times; 12&ndash;15</span>
+      <span class="lift-alt">Light. Lead with the elbows, stop at shoulder height. This one is never heavy &mdash; it's what builds shoulder width.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Reverse pec deck</span>
+      <span class="lift-load">3 &times; 12&ndash;15</span>
+      <span class="lift-alt">Alt: <span>bent-over dumbbell rear delt fly</span>. Rear delts are the most-skipped muscle in the gym.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Face pull</span>
+      <span class="lift-load">2 &times; 15</span>
+      <span class="lift-alt">Rope to the forehead, elbows high. Best insurance you have against cranky shoulders later.</span>
+      <div class="dots" data-sets="2"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Cable curl</span>
+      <span class="lift-load">2 &times; 12</span>
+      <span class="lift-alt">Constant tension the whole way. Second arm hit of the week &mdash; this is the volume that grows them.</span>
+      <div class="dots" data-sets="2"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Rope pushdown</span>
+      <span class="lift-load">2 &times; 12&ndash;15</span>
+      <span class="lift-alt">Spread the rope at the bottom. Keep the elbows still.</span>
+      <div class="dots" data-sets="2"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Hanging knee raise</span>
+      <span class="lift-load">3 &times; 12</span>
+      <span class="lift-alt">Alt: <span>captain's chair knee raise</span>. Curl the pelvis up rather than just swinging the legs.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Cable crunch</span>
+      <span class="lift-load">2 &times; 12&ndash;15</span>
+      <span class="lift-alt">Alt: <span>plank, 3 &times; 30s</span>. Crunch the ribs toward the hips &mdash; it's a spine movement, not a hip one.</span>
+      <div class="dots" data-sets="2"></div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="panel" id="d4" role="tabpanel" aria-labelledby="t4" style="--accent:var(--plate-white)">
+    <div class="panel-top">
+      <h3>Legs</h3>
+      <span class="counter"><b class="c-done">0</b> / <span class="c-all">0</span> sets logged<button class="reset">Reset</button></span>
+    </div>
+
+    <div class="lift key">
+      <span class="lift-name">Goblet squat</span>
+      <span class="lift-load">3 &times; 8&ndash;10</span>
+      <span class="lift-alt">Move to <span>barbell back squat</span> once you can hold depth with a flat back for all 3 sets.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift key">
+      <span class="lift-name">Dumbbell Romanian deadlift</span>
+      <span class="lift-load">3 &times; 8&ndash;10</span>
+      <span class="lift-alt">Push hips back, soft knees, stop when you feel the hamstring stretch &mdash; not when the weight hits the floor.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Leg press</span>
+      <span class="lift-load">3 &times; 10&ndash;12</span>
+      <span class="lift-alt">Machine. Feet mid-platform. Don't let your lower back round off the pad at the bottom.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Dumbbell walking lunge</span>
+      <span class="lift-load">3 &times; 8&ndash;10 / leg</span>
+      <span class="lift-alt">Alt: <span>Bulgarian split squat</span> if the floor is tight. Hold a rail for balance in week 1 if you need to.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Seated or lying leg curl</span>
+      <span class="lift-load">3 &times; 12</span>
+      <span class="lift-alt">Machine. Slow on the way back, two seconds.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+
+    <div class="lift">
+      <span class="lift-name">Standing calf raise</span>
+      <span class="lift-load">3 &times; 12&ndash;15</span>
+      <span class="lift-alt">Full stretch at the bottom, pause a beat at the top.</span>
+      <div class="dots" data-sets="3"></div>
+    </div>
+  </div>
+
+  <p class="week-note" style="margin-top:16px">Rest <b>2&ndash;3 min</b> after the coloured (key) lifts &middot; <b>60&ndash;90 s</b> after everything else. Yes, that long &mdash; the rest is what lets you add weight.</p>
+</section>
+
+<!-- PROGRESSION -->
+<section class="section">
+  <h2 class="section-head">How you get stronger</h2>
+  <div class="ladder-block">
+    <p class="eyebrow">Double progression &middot; worked example: dumbbell bench, 3 &times; 8&ndash;10</p>
+
+    <div class="ladder">
+      <div class="rung">
+        <span class="rung-n">3 &times; 8</span>
+        <span class="rung-bar"><i style="width:33%"></i></span>
+        <span class="rung-txt">20 kg &middot; week 1</span>
+      </div>
+      <div class="rung">
+        <span class="rung-n">3 &times; 9</span>
+        <span class="rung-bar"><i style="width:66%"></i></span>
+        <span class="rung-txt">20 kg &middot; week 2</span>
+      </div>
+      <div class="rung">
+        <span class="rung-n">3 &times; 10</span>
+        <span class="rung-bar"><i style="width:100%"></i></span>
+        <span class="rung-txt">20 kg &middot; top rung</span>
+      </div>
+    </div>
+
+    <div class="loop">
+      <span class="loop-arrow">&#8635;</span>
+      <p>Top rung hit on <b>all</b> sets &rarr; add the smallest jump available (<b>+2.5 kg</b> on a bar, next dumbbell up, one pin on a machine) &rarr; drop back to <b>3 &times; 8</b> and climb again.</p>
+    </div>
+
+    <ol class="rules">
+      <li><b>Pick your starting weight honestly.</b> You should finish the bottom of the rep range with <code>2&ndash;3 reps left in the tank</code>. First month you're learning the movement, not testing yourself.</li>
+      <li><b>Add reps before weight.</b> Every session, try for one more rep per set than last time.</li>
+      <li><b>Log everything.</b> Weight and reps for every set, every session. Without the log there is no progression &mdash; you're just guessing.</li>
+      <li><b>Stalled twice in a row?</b> Drop the weight <code>10%</code> and climb back up. That's normal, not failure.</li>
+      <li><b>Deload every 8&ndash;10 weeks.</b> Same exercises, <code>~60%</code> of your weights, one week. You'll come back stronger.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- COOL-DOWN + CARDIO + NOTES -->
+<section class="section">
+  <h2 class="section-head">After &amp; around</h2>
+  <div class="cards">
+
+    <div class="card">
+      <h4>Cool-down &middot; 5 min</h4>
+      <p>Easy walk or cycle to bring the heart rate down, then hold each of these 30 seconds:</p>
+      <ul>
+        <li>Hip flexor stretch (half-kneeling, squeeze the back glute)</li>
+        <li>Hamstring stretch</li>
+        <li>Doorway chest stretch</li>
+        <li>Lat stretch (hang off a rack, sit the hips back)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>Cardio &middot; keep it small</h4>
+      <p>Two 20&ndash;30 min brisk incline walks on off days, or 10 min at the end of a session. Low intensity only &mdash; if it's eating your recovery it's costing you muscle.</p>
+      <p>Daily steps matter more than treadmill sessions. Aim 8&ndash;10k.</p>
+    </div>
+
+    <div class="card flag">
+      <h4>The trade-off you're making</h4>
+      <p>This split hits each muscle once a week. Research fairly consistently favours twice a week for a beginner, so you're giving up some rate of growth for the simplicity of one body part per day.</p>
+      <p>It still works if you're consistent &mdash; but that makes <b>never skipping a day</b> non-negotiable, legs especially. Miss Thursday and your legs get nothing for two weeks.</p>
+    </div>
+
+    <div class="card flag">
+      <h4>Read this before you cut calories</h4>
+      <p>At 185 cm and 75 kg you're already lean. "Fat loss and muscle" pull in opposite directions, and a real calorie deficit right now would just make you smaller, not more defined.</p>
+      <p>Eat around maintenance, keep protein high (roughly 1.6&ndash;2 g per kg bodyweight), sleep 7&ndash;8 hours. Chase the numbers in your log and the composition follows.</p>
+    </div>
+
+    <div class="card">
+      <h4>First month priorities</h4>
+      <ul>
+        <li>Show up all 4 days. Consistency beats intensity at this stage.</li>
+        <li>Learn the movement patterns before you load them.</li>
+        <li>Film a set from the side occasionally &mdash; it tells you more than the mirror.</li>
+        <li>Expect strength to jump fast in weeks 3&ndash;8. That's the technique clicking, not just muscle.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  Tap the circles to log sets during your session. This page doesn't save between visits &mdash; keep your real log in a notes app or a notebook.<br>
+  If a movement causes sharp or joint pain (not muscle burn), stop that exercise and swap the machine alternative in.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  document.querySelectorAll('.dots').forEach(function(row){
+    var n = parseInt(row.dataset.sets, 10) || 3;
+    for (var i = 1; i <= n; i++){
+      var b = document.createElement('button');
+      b.className = 'dot';
+      b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', 'Set ' + i);
+      b.textContent = i;
+      row.appendChild(b);
+    }
+    var r = document.createElement('span');
+    r.className = 'rest';
+    r.textContent = row.closest('.lift').classList.contains('key') ? 'rest 2\u20133 min' : 'rest 60\u201390s';
+    row.appendChild(r);
+  });
+
+  function tally(panel){
+    var all = panel.querySelectorAll('.dot');
+    var done = panel.querySelectorAll('.dot[aria-pressed="true"]');
+    panel.querySelector('.c-all').textContent = all.length;
+    panel.querySelector('.c-done').textContent = done.length;
+  }
+  document.querySelectorAll('.panel').forEach(tally);
+
+  document.addEventListener('click', function(e){
+    var dot = e.target.closest('.dot');
+    if (dot){
+      dot.setAttribute('aria-pressed', dot.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      tally(dot.closest('.panel'));
+      return;
+    }
+    var rst = e.target.closest('.reset');
+    if (rst){
+      var p = rst.closest('.panel');
+      p.querySelectorAll('.dot').forEach(function(d){ d.setAttribute('aria-pressed','false'); });
+      tally(p);
+      return;
+    }
+    var tab = e.target.closest('.tab');
+    if (tab){
+      document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('is-open'); });
+      tab.setAttribute('aria-selected','true');
+      document.getElementById(tab.getAttribute('aria-controls')).classList.add('is-open');
+    }
+  });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  document.querySelector('.tabs').addEventListener('keydown', function(e){
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+    if (next < 0 || next >= tabs.length) return;
+    e.preventDefault();
+    tabs[next].focus();
+    tabs[next].click();
+  });
+})();
+</script>
+</body>
+</html>
